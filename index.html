@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERES - Equipo de Respuesta ante Emergencias</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="board-container">
+        <!-- Header Section -->
+        <header class="main-header">
+            <div class="logo-area" id="logo-trigger">
+                <img src="holcim_logo.png" alt="Holcim Logo" class="main-logo">
+            </div>
+            <h1 class="main-title">Equipo de Respuesta ante Emergencias (ERES)</h1>
+            <div class="date-area">
+                <label for="board-date">Fecha:</label>
+                <input type="text" id="board-date" placeholder="__ /__ /____">
+            </div>
+        </header>
+
+        <!-- Personnel Grid Section -->
+        <main class="personnel-grid" id="personnel-grid">
+            <!-- Cards will be injected here by JS -->
+        </main>
+
+        <!-- Information Footer -->
+        <footer class="board-footer">
+            <div class="info-column">
+                <h2 class="footer-title">CONTACTOS DE EMERGENCIA:</h2>
+                <ul class="contact-list">
+                    <li><strong>Sala de control:</strong> 6064-6464</li>
+                    <li><strong>Emergencias Médicas:</strong> Canal 1 (Sala de control lo solicita)</li>
+                    <li><strong>Bomberos:</strong> (Sala de control lo solicita)</li>
+                    <li><strong>Consultorio Médico:</strong> 2550-8044</li>
+                    <li><strong>Caseta Principal:</strong> 2550-8030</li>
+                </ul>
+            </div>
+            <div class="info-column">
+                <h2 class="footer-title">QUÉ HACER EN CASO DE EMERGENCIA:</h2>
+                <ol class="procedure-list">
+                    <li>Comuníquese por radio en canal 1 con sala de control, solicite ayuda e indique su ubicación.</li>
+                    <li>Sala control comenzará a realizar el barrido por las frecuencias de radio correspondientes solicitando ayuda a los ERES.</li>
+                    <li>Los ERES llegarán al lugar de la emergencia y atenderán la situación.</li>
+                </ol>
+            </div>
+        </footer>
+
+        <!-- Bottom Accent Bar (Holcim Colorful Banner) -->
+        <div class="bottom-accent-bar"></div>
+
+        <!-- Admin Control -->
+        <button class="fab-add" id="open-admin-btn" title="Administrar Personal">+</button>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Agregar Personal</h2>
+            <form id="person-form">
+                <input type="hidden" id="person-id">
+                <div class="form-group">
+                    <label for="person-name">Nombre Completo</label>
+                    <input type="text" id="person-name" required placeholder="Ej. Wagner Granados">
+                </div>
+                <div class="form-group">
+                    <label for="person-photo">Foto</label>
+                    <input type="file" id="person-photo" accept="image/*">
+                    <div id="photo-preview" class="photo-preview"></div>
+                </div>
+                <div class="form-group">
+                    <label>Estado Inicial</label>
+                    <div class="status-options">
+                        <label class="radio-label">
+                            <input type="radio" name="initial-status" value="true" checked> Disponible
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="initial-status" value="false"> No Disponible
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group qr-section" id="qr-container" style="display:none;">
+                    <label>Código QR de Llegada</label>
+                    <div id="qrcode" class="qrcode-display"></div>
+                    <p class="qr-hint">Escanea este código para marcar llegada a planta.</p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="save-btn">Guardar</button>
+                    <button type="button" class="btn-secondary" id="delete-btn" style="display:none;">Eliminar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
